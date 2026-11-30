@@ -4,7 +4,7 @@
 
 ## Estado inicial y alcance autorizado
 
-- Repositorio: `SnoW-099/StarOptimizer`, ruta local `C:\Users\angel\StarOptimizer`.
+- Repositorio: `SnoW-099/StarOptimizer`, ruta local `%USERPROFILE%\StarOptimizer`.
 - Rama: `feature/orvyn-staroptimizer-2`, inicialmente limpia, sobre `08fadccf1320c0a16acf0a59be9436ea8032270b`.
 - PR [#1](https://github.com/SnoW-099/StarOptimizer/pull/1): abierto y en borrador al revisarlo.
 - `origin/main` observado: `824440dbc5d3358304be0bc5befde27ad767fb9a`. No se ha modificado `main`, fusionado, etiquetado, publicado ni desplegado.

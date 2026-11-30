@@ -35,7 +35,9 @@ $d6 = @('\s*<desktop6:RegistryWriteVirtualization>disabled</desktop6:RegistryWri
 
 $selective = '(?s)\s*<virtualization:RegistryWriteVirtualization>.*?</virtualization:RegistryWriteVirtualization>'
 if ($Variant -eq 'B') {
-  Remove-Pattern $cap; $d6 | ForEach-Object { Remove-Pattern $_ }
+  Remove-Pattern $cap
+  # Packages up to 2.1.0-style manifests declare the general desktop6 form; 2.1.1 does not.
+  $d6 | Where-Object { [regex]::IsMatch($text, $_) } | ForEach-Object { Remove-Pattern $_ }
   # 2.1.1+ also declares selective exclusions, which require the capability: drop them too.
   if ([regex]::IsMatch($text, $selective)) { Remove-Pattern $selective }
 }

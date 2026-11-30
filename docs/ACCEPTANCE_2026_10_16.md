@@ -47,4 +47,4 @@ Un sondeo con GPU desactivada tampoco resolvió el arranque. No se han parcheado
 
 ## Nivo
 
-A petición del usuario se ha iniciado Nivo de forma independiente en `C:\Users\angel\Documents\Codex\Nivo`, rama local `feature/nivo-mvp`. El usuario confirmó Tauri 2 + Rust. Hay vista web y esqueleto nativo, con cinco pruebas Node aprobadas. Rust/Cargo no están instalados; el componente de herramientas C++ está detectado. No es un binario nativo validado, no se ha publicado y no comparte runtime con StarOptimizer. La música, notificaciones y exclusión de pantalla completa son próximos hitos, no funciones simuladas.
+A petición del usuario se ha iniciado Nivo de forma independiente en `%USERPROFILE%\Documents\Codex\Nivo`, rama local `feature/nivo-mvp`. El usuario confirmó Tauri 2 + Rust. Hay vista web y esqueleto nativo, con cinco pruebas Node aprobadas. Rust/Cargo no están instalados; el componente de herramientas C++ está detectado. No es un binario nativo validado, no se ha publicado y no comparte runtime con StarOptimizer. La música, notificaciones y exclusión de pantalla completa son próximos hitos, no funciones simuladas.

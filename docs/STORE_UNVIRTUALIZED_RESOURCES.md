@@ -21,7 +21,7 @@ Everything else the app does was measured to work **without** the capability (se
 The documented purpose of disabling write virtualization is to let a packaged desktop app write to locations that must be visible outside the package (see [Flexible virtualization](https://learn.microsoft.com/en-us/windows/msix/desktop/flexible-virtualization)). That is exactly StarOptimizer's case. The values above are ordinary per-user Windows settings that Windows itself (Game Mode, Game Bar capture, tips, background apps, the startup list shared with Task Manager) reads from the real HKCU. A virtualized copy has no effect on Windows.
 
 The request is scoped as narrowly as the platform allows:
-- **Selective exclusions** (`virtualization:ExcludedKeys`) list only the five keys above. On the tested Windows 11 build, every other registry write from the package stays virtualized (measured with a control key).
+- **Selective exclusions only** (`virtualization:ExcludedKeys`) list the five keys above. No general form (`desktop6`) is declared, and no file-system virtualization setting is changed. The minimum supported version is Windows 11 (10.0.22000). On the tested build, a registry write outside the list stays virtualized (measured with a control key).
 - **HKCU only.** No HKLM, no elevation, no helper process.
 - **Fixed catalogue.** Keys, values and paths are constants compiled into the app (section 4.1).
 
@@ -31,13 +31,10 @@ The request is scoped as narrowly as the platform allows:
 
 ```xml
 <Package ... xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
-             xmlns:desktop6="http://schemas.microsoft.com/appx/manifest/desktop/windows10/6"
              xmlns:virtualization="http://schemas.microsoft.com/appx/manifest/virtualization/windows10"
-             IgnorableNamespaces="desktop6 rescap virtualization">
+             IgnorableNamespaces="rescap virtualization">
   <Properties>
     ...
-    <desktop6:RegistryWriteVirtualization>disabled</desktop6:RegistryWriteVirtualization>
-    <desktop6:FileSystemWriteVirtualization>disabled</desktop6:FileSystemWriteVirtualization>
     <virtualization:RegistryWriteVirtualization>
       <virtualization:ExcludedKeys>
         <virtualization:ExcludedKey>HKEY_CURRENT_USER\Software\Microsoft\GameBar</virtualization:ExcludedKey>
@@ -52,9 +49,11 @@ The request is scoped as narrowly as the platform allows:
     <rescap:Capability Name="runFullTrust" />
     <rescap:Capability Name="unvirtualizedResources" />
   </Capabilities>
+  ...
+  <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.22000.0" MaxVersionTested="10.0.26100.0" />
 ```
 
-Why the general `desktop6` form is still declared next to the selective one: see section 5.
+There are no `desktop6:` properties, no `virtualization:FileSystemWriteVirtualization` and no `ExcludedDirectories`.
 
 ### Every HKCU value the app may write
 
@@ -90,7 +89,7 @@ Source: `src/tools.cjs` (`cleanupTargets`, `walk`, `createCleanup`). The user se
 
 Safety rules in the file walker: it never follows symbolic links or junctions, and only enters folders whose resolved real path stays inside the resolved root. It stops after 300,000 entries and never deletes a folder that still has files in it.
 
-**Measured on Windows 11 build 26300:** deleting existing files under `%TEMP%`, `%LOCALAPPDATA%\…\CrashDumps` and a browser `Cache_Data` folder reached the disk with **and** without the capability. The cleanup does not need `unvirtualizedResources` on that build, and we do not claim it does. `desktop6:FileSystemWriteVirtualization` stays declared as in previous versions because Windows 10 has not been measured. No `virtualization:ExcludedDirectories` are declared.
+**Measured on Windows 11 build 26300:** deleting existing files under `%TEMP%`, `%LOCALAPPDATA%\…\CrashDumps` and a browser `Cache_Data` folder reached the disk with **and** without the capability. The cleanup does not need `unvirtualizedResources` on that build, and we do not claim it does. No file-system virtualization setting is changed: `FileSystemWriteVirtualization` is not declared and no `ExcludedDirectories` are declared.
 
 ## 4. Technical necessity
 
@@ -101,7 +100,7 @@ Safety rules in the file walker: it never follows symbolic links or junctions, a
 | Animations | `SystemParametersInfoW` (Windows writes the setting) | No (measured) |
 | Active power plan | `powercfg.exe /setactive <GUID>` | No (measured exit code 0 without it; only one plan exists on the test PC, so a switch between two plans was not measured) |
 | Battery report | `powercfg.exe /batteryreport /xml /output %TEMP%\…`, read, delete | No (measured) |
-| Cleanup deletions | `unlink` / `rmdir` in the main process | No on build 26300 (measured); Windows 10 not measured |
+| Cleanup deletions | `unlink` / `rmdir` in the main process | No (measured on build 26300) |
 
 ### 4.1 Fixed catalogue, not dynamic targets
 
@@ -113,7 +112,7 @@ Every registry key and value, SPI action, cleanup root and process name above is
 ## 5. Alternative solutions
 
 - **Standard APIs.** We are not aware of a documented Windows API that sets Game Mode, Game Bar background capture, the "tips and suggestions" notification or the background-apps switch for the current user. Windows Settings stores them in the HKCU values above, which is what the app writes. For startup apps, the documented `Windows.ApplicationModel.StartupTask` API manages only the calling package's own startup tasks, not other applications' entries. The app uses the same `StartupApproved\Run` flag that Task Manager uses.
-- **Selective exclusions.** Adopted in 2.1.1: `ExcludedKeys` lists only the five keys. On the tested build (Windows 11 26300), this declaration took precedence over the general `desktop6` form. The five keys reached HKCU, and a control key outside the list stayed virtualized. Microsoft's documentation gives three different starting points for the selective syntax: Windows 11 (Flexible virtualization page), "Windows 10, version 2004" and "Minimum OS Version: Windows 10 (Build 20348)" (schema pages). The package supports Windows 10 1903 (build 18362) and later, so the general `desktop6:RegistryWriteVirtualization` form is kept for versions that ignore the selective one. Its behaviour on Windows 10 has not been measured by us.
+- **Selective exclusions.** Adopted in 2.1.1, and no general form is declared. `ExcludedKeys` lists only the five keys. The minimum supported version is Windows 11 (10.0.22000), where this syntax is supported. In the A/B test, a control key outside the list stayed virtualized.
 - **No HKLM, no elevated helper, no service.** Everything runs as the current user at medium integrity (section 7.2).
 
 ## 6. Testing evidence
@@ -122,7 +121,7 @@ Full method, package hashes and raw data: [`docs/evidence/AB_TEST_2026-11-30.md`
 
 Steps to reproduce (Developer Mode, normal user):
 1. Unpack `StarOptimizer-2.1.1.appx` to `dist\store-test-2.1.1` (A).
-2. `scripts\store-ab\run-ab.ps1 -Variants A,B -ADir dist\store-test-2.1.1 -Appx dist\StarOptimizer-2.1.1.appx`. B is generated from A by `make-variant.ps1` (manifest without the capability, the `desktop6` properties and `ExcludedKeys`; every other file identical).
+2. `scripts\store-ab\run-ab.ps1 -Variants A,B -ADir dist\store-test-2.1.1 -Appx dist\StarOptimizer-2.1.1.appx`. B is generated from A by `make-variant.ps1` (manifest without the capability and `ExcludedKeys`; every other file identical).
 3. For each variant, the script registers the package and starts it like the Start menu does. It runs the app's own functions inside it, then reads the result with `reg query` / `Test-Path` from a normal process outside the package. Afterwards it restores every value.
 
 Results, Windows 11 Home 26H2 build 26300.9974, package 2.1.1 (two runs, identical):
@@ -135,7 +134,7 @@ Results, Windows 11 Home 26H2 build 26300.9974, package 2.1.1 (two runs, identic
 | `EnableTransparency`, SPI animations, powercfg, battery report | work | work |
 | File deletions in `%TEMP%` / `%LOCALAPPDATA%` test folders | reach the disk | reach the disk |
 
-Not tested: Windows 10 and Windows 11 builds other than 26300.
+Measured on Windows 11 build 26300; earlier Windows 11 builds not measured.
 
 ## 7. Restoration and uninstall
 
