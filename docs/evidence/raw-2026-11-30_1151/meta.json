@@ -1,0 +1,34 @@
+{
+    "date":  "2026-11-30 11:52 +01:00",
+    "windows":  "Windows 10 Home 26H2 build 26300.9974",
+    "appx":  "%USERPROFILE%/StarOptimizer/dist/StarOptimizer-2.1.1.appx",
+    "appxSha256":  "267332d18192b73ba27454b153d1b1eb673970bdaa9849e371e791e3e0cc9842",
+    "asarInAppxSha256":  "3a4a8d4bd1776a0efa26ff34585fc8f80311c5ce5d7f7f83dec2fbdb029521ec",
+    "systemExcludedKeys":  [
+                               "HKEY_CURRENT_USER/Control Panel/Colors",
+                               "HKEY_CURRENT_USER/Environment",
+                               "HKEY_CURRENT_USER/Software/ChangeTracker",
+                               "HKEY_CURRENT_USER/Software/Microsoft/WcmSvc/Tethering",
+                               "HKEY_CURRENT_USER/Software/Microsoft/Windows NT/CurrentVersion/Windows/EnhancedPenSupport",
+                               "HKEY_CURRENT_USER/Software/Microsoft/Windows/CurrentVersion/Explorer/Accent",
+                               "HKEY_CURRENT_USER/Software/Microsoft/Windows/CurrentVersion/Themes/Personalize",
+                               "HKEY_CURRENT_USER/Software/Microsoft/Windows/CurrentVersion/WindowProperties"
+                           ],
+    "systemExcludedDirectories":  [
+
+                                  ],
+    "appModelTree":  [
+                         "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\AppModel\\FileSystemWriteVirtualization",
+                         "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\AppModel\\FileSystemWriteVirtualization\\ExcludedDirectories",
+                         "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\AppModel\\RegistryWriteVirtualization",
+                         "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\AppModel\\RegistryWriteVirtualization\\ExcludedKeys",
+                         "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\AppModel\\RegistryWriteVirtualization\\ExcludedKeys\\HKEY_CURRENT_USER/Control Panel/Colors",
+                         "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\AppModel\\RegistryWriteVirtualization\\ExcludedKeys\\HKEY_CURRENT_USER/Environment",
+                         "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\AppModel\\RegistryWriteVirtualization\\ExcludedKeys\\HKEY_CURRENT_USER/Software/ChangeTracker",
+                         "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\AppModel\\RegistryWriteVirtualization\\ExcludedKeys\\HKEY_CURRENT_USER/Software/Microsoft/WcmSvc/Tethering",
+                         "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\AppModel\\RegistryWriteVirtualization\\ExcludedKeys\\HKEY_CURRENT_USER/Software/Microsoft/Windows NT/CurrentVersion/Windows/EnhancedPenSupport",
+                         "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\AppModel\\RegistryWriteVirtualization\\ExcludedKeys\\HKEY_CURRENT_USER/Software/Microsoft/Windows/CurrentVersion/Explorer/Accent",
+                         "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\AppModel\\RegistryWriteVirtualization\\ExcludedKeys\\HKEY_CURRENT_USER/Software/Microsoft/Windows/CurrentVersion/Themes/Personalize",
+                         "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\AppModel\\RegistryWriteVirtualization\\ExcludedKeys\\HKEY_CURRENT_USER/Software/Microsoft/Windows/CurrentVersion/WindowProperties"
+                     ]
+}

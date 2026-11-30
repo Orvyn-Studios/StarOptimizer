@@ -1,0 +1,72 @@
+{
+  "startedAt": "2026-11-30T09:48:48.996Z",
+  "steps": {
+    "identity": {
+      "rc": 15700,
+      "packageFullName": ""
+    },
+    "toggle:transparency": {
+      "requested": true
+    },
+    "toggle:gameMode": {
+      "requested": false
+    },
+    "toggle:gameCapture": {
+      "requested": true
+    },
+    "toggle:windowsTips": {
+      "requested": true
+    },
+    "toggle:backgroundApps": {
+      "requested": true
+    },
+    "toggles:insideView": {
+      "transparency": true,
+      "gameMode": false,
+      "gameCapture": true,
+      "windowsTips": true,
+      "backgroundApps": true
+    },
+    "spi": {
+      "requested": false
+    },
+    "powercfg": {
+      "setactive": "381b4222-f694-41f0-9685-ff5bb260df2e",
+      "exitCode": 0
+    },
+    "cleanup": {
+      "preview": [
+        {
+          "id": "temp",
+          "files": 1,
+          "bytes": 4096
+        },
+        {
+          "id": "crash",
+          "files": 1,
+          "bytes": 4096
+        },
+        {
+          "id": "brave",
+          "files": 1,
+          "bytes": 4096
+        }
+      ],
+      "result": {
+        "freed": 12288,
+        "removed": 3,
+        "skipped": 0
+      },
+      "insideExists": {
+        "%USERPROFILE%\\AppData\\Local\\Temp\\StarOptimizerABTest\\old-file.tmp": false,
+        "%USERPROFILE%\\AppData\\Local\\Temp\\StarOptimizerABTest\\new-file.tmp": true,
+        "%USERPROFILE%\\AppData\\Local\\StarOptimizerABTest\\CrashDumps\\abtest.dmp": false,
+        "%USERPROFILE%\\AppData\\Local\\StarOptimizerABTest\\BraveSoftware\\Brave-Browser\\User Data\\Default\\Cache\\Cache_Data\\abtest_0": false
+      }
+    }
+  },
+  "errors": {
+    "startup": "Windows no pudo completar la operación."
+  },
+  "finishedAt": "2026-11-30T09:49:03.850Z"
+}

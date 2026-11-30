@@ -1,6 +1,6 @@
 {
   "name": "staroptimizer",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "description": "Diagnóstico local y ajustes reversibles para Windows",
   "main": "src/main.cjs",
   "scripts": {

@@ -1,0 +1,774 @@
+[
+    {
+        "label":  "A",
+        "launch":  "Activate",
+        "dir":  "%USERPROFILE%\\StarOptimizer\\dist\\store-test",
+        "packageVersion":  "2.1.0.0",
+        "packageFullName":  "Snow099.StarOptimizer_2.1.0.0_x64__nfewzxn8tes42",
+        "manifestSha256":  "42a84a169da24d6604005371884a0005716da40177ae6c2bac3df6286bcfec6f",
+        "asarSha256":  "9153bc53fcac2f417d6874ec07bcc47a8fd33f21b68c1d12ceb9960b62f837be",
+        "hasCapability":  true,
+        "hasDesktop6":  true,
+        "hasExcludedKeys":  false,
+        "inside":  {
+                       "startedAt":  "2026-11-30T10:10:20.251Z",
+                       "pid":  5344,
+                       "steps":  {
+                                     "identity":  {
+                                                      "rc":  15700,
+                                                      "packageFullName":  ""
+                                                  },
+                                     "toggle:transparency":  {
+                                                                 "requested":  true
+                                                             },
+                                     "toggle:gameMode":  {
+                                                             "requested":  false
+                                                         },
+                                     "toggle:gameCapture":  {
+                                                                "requested":  true
+                                                            },
+                                     "toggle:windowsTips":  {
+                                                                "requested":  true
+                                                            },
+                                     "toggle:backgroundApps":  {
+                                                                   "requested":  true
+                                                               },
+                                     "toggles:insideView":  {
+                                                                "transparency":  true,
+                                                                "gameMode":  false,
+                                                                "gameCapture":  true,
+                                                                "windowsTips":  true,
+                                                                "backgroundApps":  true
+                                                            },
+                                     "startup":  {
+                                                     "name":  "StarOptimizerABTest",
+                                                     "command":  "\"C:\\Windows\\System32\\cmd.exe\" /c exit",
+                                                     "enabled":  false
+                                                 },
+                                     "controlKey":  true,
+                                     "spi":  {
+                                                 "requested":  false
+                                             },
+                                     "powercfg":  {
+                                                      "setactive":  "381b4222-f694-41f0-9685-ff5bb260df2e",
+                                                      "exitCode":  0
+                                                  },
+                                     "batteryReport":  {
+                                                           "ok":  true
+                                                       },
+                                     "cleanup":  {
+                                                     "preview":  [
+                                                                     {
+                                                                         "id":  "temp",
+                                                                         "files":  1,
+                                                                         "bytes":  4096
+                                                                     },
+                                                                     {
+                                                                         "id":  "crash",
+                                                                         "files":  1,
+                                                                         "bytes":  4096
+                                                                     },
+                                                                     {
+                                                                         "id":  "brave",
+                                                                         "files":  1,
+                                                                         "bytes":  4096
+                                                                     }
+                                                                 ],
+                                                     "result":  {
+                                                                    "freed":  12288,
+                                                                    "removed":  3,
+                                                                    "skipped":  0
+                                                                },
+                                                     "insideExists":  {
+                                                                          "%USERPROFILE%\\AppData\\Local\\Temp\\StarOptimizerABTest\\old-file.tmp":  false,
+                                                                          "%USERPROFILE%\\AppData\\Local\\Temp\\StarOptimizerABTest\\new-file.tmp":  true,
+                                                                          "%USERPROFILE%\\AppData\\Local\\StarOptimizerABTest\\CrashDumps\\abtest.dmp":  false,
+                                                                          "%USERPROFILE%\\AppData\\Local\\StarOptimizerABTest\\BraveSoftware\\Brave-Browser\\User Data\\Default\\Cache\\Cache_Data\\abtest_0":  false
+                                                                      }
+                                                 },
+                                     "createInAppData":  {
+                                                             "insideExists":  true
+                                                         }
+                                 },
+                       "errors":  {
+
+                                  },
+                       "src":  "%USERPROFILE%\\StarOptimizer\\src",
+                       "finishedAt":  "2026-11-30T10:10:42.781Z"
+                   },
+        "outside":  {
+                        "toggles":  {
+                                        "transparency":  {
+                                                             "before":  0,
+                                                             "expected":  1,
+                                                             "after":  1,
+                                                             "changed":  true
+                                                         },
+                                        "gameMode":  {
+                                                         "before":  null,
+                                                         "expected":  0,
+                                                         "after":  0,
+                                                         "changed":  true
+                                                     },
+                                        "gameCapture":  {
+                                                            "before":  0,
+                                                            "expected":  1,
+                                                            "after":  1,
+                                                            "changed":  true
+                                                        },
+                                        "windowsTips":  {
+                                                            "before":  0,
+                                                            "expected":  1,
+                                                            "after":  1,
+                                                            "changed":  true
+                                                        },
+                                        "backgroundApps":  {
+                                                               "before":  1,
+                                                               "expected":  0,
+                                                               "after":  0,
+                                                               "changed":  true
+                                                           }
+                                    },
+                        "regQuery":  {
+                                         "transparency":  "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize\r\n    EnableTransparency    REG_DWORD    0x1",
+                                         "gameMode":  "HKEY_CURRENT_USER\\Software\\Microsoft\\GameBar\r\n    AutoGameModeEnabled    REG_DWORD    0x0",
+                                         "gameCapture":  "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\GameDVR\r\n    AppCaptureEnabled    REG_DWORD    0x1",
+                                         "windowsTips":  "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\r\n    SubscribedContent-338389Enabled    REG_DWORD    0x1",
+                                         "backgroundApps":  "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\BackgroundAccessApplications\r\n    GlobalUserDisabled    REG_DWORD    0x0",
+                                         "startup":  "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\StartupApproved\\Run\r\n    StarOptimizerABTest    REG_BINARY    03000000178F020AB380DD01"
+                                     },
+                        "startup":  {
+                                        "approvedBytes":  "03 00 00 00 17 8f 02 0a b3 80 dd 01",
+                                        "disabled":  true
+                                    },
+                        "spi":  {
+                                    "before":  true,
+                                    "requested":  false,
+                                    "after":  false,
+                                    "changed":  true
+                                },
+                        "power":  {
+                                      "before":  "381b4222-f694-41f0-9685-ff5bb260df2e",
+                                      "after":  "381b4222-f694-41f0-9685-ff5bb260df2e"
+                                  },
+                        "files":  {
+                                      "tempOld":  {
+                                                      "path":  "%USERPROFILE%\\AppData\\Local\\Temp\\StarOptimizerABTest\\old-file.tmp",
+                                                      "existsOutside":  false
+                                                  },
+                                      "tempNew":  {
+                                                      "path":  "%USERPROFILE%\\AppData\\Local\\Temp\\StarOptimizerABTest\\new-file.tmp",
+                                                      "existsOutside":  true
+                                                  },
+                                      "crash":  {
+                                                    "path":  "%USERPROFILE%\\AppData\\Local\\StarOptimizerABTest\\CrashDumps\\abtest.dmp",
+                                                    "existsOutside":  false
+                                                },
+                                      "cache":  {
+                                                    "path":  "%USERPROFILE%\\AppData\\Local\\StarOptimizerABTest\\BraveSoftware\\Brave-Browser\\User Data\\Default\\Cache\\Cache_Data\\abtest_0",
+                                                    "existsOutside":  false
+                                                },
+                                      "createdByApp":  {
+                                                           "path":  "%USERPROFILE%\\AppData\\Local\\StarOptimizerABTest\\created-by-app\\new.txt",
+                                                           "existsOutside":  true
+                                                       }
+                                  },
+                        "controlKey":  {
+                                           "existsOutside":  true,
+                                           "regQuery":  "HKEY_CURRENT_USER\\Software\\StarOptimizerABTest\\Control\r\n    Probe    REG_DWORD    0x1"
+                                       },
+                        "privateHive":  false,
+                        "localCacheFiles":  [
+
+                                            ]
+                    },
+        "restored":  {
+                         "animations":  true,
+                         "transparency":  true,
+                         "gameMode":  true,
+                         "gameCapture":  true,
+                         "windowsTips":  true,
+                         "backgroundApps":  true,
+                         "power":  true
+                     }
+    },
+    {
+        "label":  "B",
+        "launch":  "Activate",
+        "dir":  "%USERPROFILE%\\StarOptimizer\\dist\\store-test-b",
+        "packageVersion":  "2.1.0.0",
+        "packageFullName":  "Snow099.StarOptimizer_2.1.0.0_x64__nfewzxn8tes42",
+        "manifestSha256":  "3bee60fa75801c22698ed968b0ace6a0a8abad4378c80fa290346465c9d9e793",
+        "asarSha256":  "9153bc53fcac2f417d6874ec07bcc47a8fd33f21b68c1d12ceb9960b62f837be",
+        "hasCapability":  false,
+        "hasDesktop6":  false,
+        "hasExcludedKeys":  false,
+        "inside":  {
+                       "startedAt":  "2026-11-30T10:10:50.109Z",
+                       "pid":  17916,
+                       "steps":  {
+                                     "identity":  {
+                                                      "rc":  15700,
+                                                      "packageFullName":  ""
+                                                  },
+                                     "toggle:transparency":  {
+                                                                 "requested":  true
+                                                             },
+                                     "toggle:gameMode":  {
+                                                             "requested":  false
+                                                         },
+                                     "toggle:gameCapture":  {
+                                                                "requested":  true
+                                                            },
+                                     "toggle:windowsTips":  {
+                                                                "requested":  true
+                                                            },
+                                     "toggle:backgroundApps":  {
+                                                                   "requested":  true
+                                                               },
+                                     "toggles:insideView":  {
+                                                                "transparency":  true,
+                                                                "gameMode":  false,
+                                                                "gameCapture":  true,
+                                                                "windowsTips":  true,
+                                                                "backgroundApps":  true
+                                                            },
+                                     "startup":  {
+                                                     "name":  "StarOptimizerABTest",
+                                                     "command":  "\"C:\\Windows\\System32\\cmd.exe\" /c exit",
+                                                     "enabled":  false
+                                                 },
+                                     "controlKey":  true,
+                                     "spi":  {
+                                                 "requested":  false
+                                             },
+                                     "powercfg":  {
+                                                      "setactive":  "381b4222-f694-41f0-9685-ff5bb260df2e",
+                                                      "exitCode":  0
+                                                  },
+                                     "batteryReport":  {
+                                                           "ok":  true
+                                                       },
+                                     "cleanup":  {
+                                                     "preview":  [
+                                                                     {
+                                                                         "id":  "temp",
+                                                                         "files":  1,
+                                                                         "bytes":  4096
+                                                                     },
+                                                                     {
+                                                                         "id":  "crash",
+                                                                         "files":  1,
+                                                                         "bytes":  4096
+                                                                     },
+                                                                     {
+                                                                         "id":  "brave",
+                                                                         "files":  1,
+                                                                         "bytes":  4096
+                                                                     }
+                                                                 ],
+                                                     "result":  {
+                                                                    "freed":  12288,
+                                                                    "removed":  3,
+                                                                    "skipped":  0
+                                                                },
+                                                     "insideExists":  {
+                                                                          "%USERPROFILE%\\AppData\\Local\\Temp\\StarOptimizerABTest\\old-file.tmp":  false,
+                                                                          "%USERPROFILE%\\AppData\\Local\\Temp\\StarOptimizerABTest\\new-file.tmp":  true,
+                                                                          "%USERPROFILE%\\AppData\\Local\\StarOptimizerABTest\\CrashDumps\\abtest.dmp":  false,
+                                                                          "%USERPROFILE%\\AppData\\Local\\StarOptimizerABTest\\BraveSoftware\\Brave-Browser\\User Data\\Default\\Cache\\Cache_Data\\abtest_0":  false
+                                                                      }
+                                                 },
+                                     "createInAppData":  {
+                                                             "insideExists":  true
+                                                         }
+                                 },
+                       "errors":  {
+
+                                  },
+                       "src":  "%USERPROFILE%\\StarOptimizer\\src",
+                       "finishedAt":  "2026-11-30T10:11:12.218Z"
+                   },
+        "outside":  {
+                        "toggles":  {
+                                        "transparency":  {
+                                                             "before":  0,
+                                                             "expected":  1,
+                                                             "after":  1,
+                                                             "changed":  true
+                                                         },
+                                        "gameMode":  {
+                                                         "before":  null,
+                                                         "expected":  0,
+                                                         "after":  null,
+                                                         "changed":  false
+                                                     },
+                                        "gameCapture":  {
+                                                            "before":  0,
+                                                            "expected":  1,
+                                                            "after":  0,
+                                                            "changed":  false
+                                                        },
+                                        "windowsTips":  {
+                                                            "before":  0,
+                                                            "expected":  1,
+                                                            "after":  0,
+                                                            "changed":  false
+                                                        },
+                                        "backgroundApps":  {
+                                                               "before":  1,
+                                                               "expected":  0,
+                                                               "after":  1,
+                                                               "changed":  false
+                                                           }
+                                    },
+                        "regQuery":  {
+                                         "transparency":  "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize\r\n    EnableTransparency    REG_DWORD    0x1",
+                                         "gameMode":  "ERROR: El sistema no ha podido encontrar la clave o el valor del Registro\r\nespecificados.",
+                                         "gameCapture":  "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\GameDVR\r\n    AppCaptureEnabled    REG_DWORD    0x0",
+                                         "windowsTips":  "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\r\n    SubscribedContent-338389Enabled    REG_DWORD    0x0",
+                                         "backgroundApps":  "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\BackgroundAccessApplications\r\n    GlobalUserDisabled    REG_DWORD    0x1",
+                                         "startup":  "ERROR: El sistema no ha podido encontrar la clave o el valor del Registro\r\nespecificados."
+                                     },
+                        "startup":  {
+                                        "approvedBytes":  null,
+                                        "disabled":  false
+                                    },
+                        "spi":  {
+                                    "before":  true,
+                                    "requested":  false,
+                                    "after":  false,
+                                    "changed":  true
+                                },
+                        "power":  {
+                                      "before":  "381b4222-f694-41f0-9685-ff5bb260df2e",
+                                      "after":  "381b4222-f694-41f0-9685-ff5bb260df2e"
+                                  },
+                        "files":  {
+                                      "tempOld":  {
+                                                      "path":  "%USERPROFILE%\\AppData\\Local\\Temp\\StarOptimizerABTest\\old-file.tmp",
+                                                      "existsOutside":  false
+                                                  },
+                                      "tempNew":  {
+                                                      "path":  "%USERPROFILE%\\AppData\\Local\\Temp\\StarOptimizerABTest\\new-file.tmp",
+                                                      "existsOutside":  true
+                                                  },
+                                      "crash":  {
+                                                    "path":  "%USERPROFILE%\\AppData\\Local\\StarOptimizerABTest\\CrashDumps\\abtest.dmp",
+                                                    "existsOutside":  false
+                                                },
+                                      "cache":  {
+                                                    "path":  "%USERPROFILE%\\AppData\\Local\\StarOptimizerABTest\\BraveSoftware\\Brave-Browser\\User Data\\Default\\Cache\\Cache_Data\\abtest_0",
+                                                    "existsOutside":  false
+                                                },
+                                      "createdByApp":  {
+                                                           "path":  "%USERPROFILE%\\AppData\\Local\\StarOptimizerABTest\\created-by-app\\new.txt",
+                                                           "existsOutside":  true
+                                                       }
+                                  },
+                        "controlKey":  {
+                                           "existsOutside":  false,
+                                           "regQuery":  "ERROR: El sistema no ha podido encontrar la clave o el valor del Registro\r\nespecificados."
+                                       },
+                        "privateHive":  true,
+                        "localCacheFiles":  [
+
+                                            ]
+                    },
+        "restored":  {
+                         "animations":  true,
+                         "transparency":  true,
+                         "gameMode":  true,
+                         "gameCapture":  true,
+                         "windowsTips":  true,
+                         "backgroundApps":  true,
+                         "power":  true
+                     }
+    },
+    {
+        "label":  "C",
+        "launch":  "Activate",
+        "dir":  "%USERPROFILE%\\StarOptimizer\\dist\\store-test-c",
+        "packageVersion":  "2.1.0.0",
+        "packageFullName":  "Snow099.StarOptimizer_2.1.0.0_x64__nfewzxn8tes42",
+        "manifestSha256":  "3cf49a3776a328eb5a6c903a4309eae3b7d88a663d13412a4cc7af64639531af",
+        "asarSha256":  "9153bc53fcac2f417d6874ec07bcc47a8fd33f21b68c1d12ceb9960b62f837be",
+        "hasCapability":  true,
+        "hasDesktop6":  true,
+        "hasExcludedKeys":  true,
+        "inside":  {
+                       "startedAt":  "2026-11-30T10:11:19.736Z",
+                       "pid":  23612,
+                       "steps":  {
+                                     "identity":  {
+                                                      "rc":  15700,
+                                                      "packageFullName":  ""
+                                                  },
+                                     "toggle:transparency":  {
+                                                                 "requested":  true
+                                                             },
+                                     "toggle:gameMode":  {
+                                                             "requested":  false
+                                                         },
+                                     "toggle:gameCapture":  {
+                                                                "requested":  true
+                                                            },
+                                     "toggle:windowsTips":  {
+                                                                "requested":  true
+                                                            },
+                                     "toggle:backgroundApps":  {
+                                                                   "requested":  true
+                                                               },
+                                     "toggles:insideView":  {
+                                                                "transparency":  true,
+                                                                "gameMode":  false,
+                                                                "gameCapture":  true,
+                                                                "windowsTips":  true,
+                                                                "backgroundApps":  true
+                                                            },
+                                     "startup":  {
+                                                     "name":  "StarOptimizerABTest",
+                                                     "command":  "\"C:\\Windows\\System32\\cmd.exe\" /c exit",
+                                                     "enabled":  false
+                                                 },
+                                     "controlKey":  true,
+                                     "spi":  {
+                                                 "requested":  false
+                                             },
+                                     "powercfg":  {
+                                                      "setactive":  "381b4222-f694-41f0-9685-ff5bb260df2e",
+                                                      "exitCode":  0
+                                                  },
+                                     "batteryReport":  {
+                                                           "ok":  true
+                                                       },
+                                     "cleanup":  {
+                                                     "preview":  [
+                                                                     {
+                                                                         "id":  "temp",
+                                                                         "files":  1,
+                                                                         "bytes":  4096
+                                                                     },
+                                                                     {
+                                                                         "id":  "crash",
+                                                                         "files":  1,
+                                                                         "bytes":  4096
+                                                                     },
+                                                                     {
+                                                                         "id":  "brave",
+                                                                         "files":  1,
+                                                                         "bytes":  4096
+                                                                     }
+                                                                 ],
+                                                     "result":  {
+                                                                    "freed":  12288,
+                                                                    "removed":  3,
+                                                                    "skipped":  0
+                                                                },
+                                                     "insideExists":  {
+                                                                          "%USERPROFILE%\\AppData\\Local\\Temp\\StarOptimizerABTest\\old-file.tmp":  false,
+                                                                          "%USERPROFILE%\\AppData\\Local\\Temp\\StarOptimizerABTest\\new-file.tmp":  true,
+                                                                          "%USERPROFILE%\\AppData\\Local\\StarOptimizerABTest\\CrashDumps\\abtest.dmp":  false,
+                                                                          "%USERPROFILE%\\AppData\\Local\\StarOptimizerABTest\\BraveSoftware\\Brave-Browser\\User Data\\Default\\Cache\\Cache_Data\\abtest_0":  false
+                                                                      }
+                                                 },
+                                     "createInAppData":  {
+                                                             "insideExists":  true
+                                                         }
+                                 },
+                       "errors":  {
+
+                                  },
+                       "src":  "%USERPROFILE%\\StarOptimizer\\src",
+                       "finishedAt":  "2026-11-30T10:11:40.562Z"
+                   },
+        "outside":  {
+                        "toggles":  {
+                                        "transparency":  {
+                                                             "before":  0,
+                                                             "expected":  1,
+                                                             "after":  1,
+                                                             "changed":  true
+                                                         },
+                                        "gameMode":  {
+                                                         "before":  null,
+                                                         "expected":  0,
+                                                         "after":  0,
+                                                         "changed":  true
+                                                     },
+                                        "gameCapture":  {
+                                                            "before":  0,
+                                                            "expected":  1,
+                                                            "after":  1,
+                                                            "changed":  true
+                                                        },
+                                        "windowsTips":  {
+                                                            "before":  0,
+                                                            "expected":  1,
+                                                            "after":  1,
+                                                            "changed":  true
+                                                        },
+                                        "backgroundApps":  {
+                                                               "before":  1,
+                                                               "expected":  0,
+                                                               "after":  0,
+                                                               "changed":  true
+                                                           }
+                                    },
+                        "regQuery":  {
+                                         "transparency":  "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize\r\n    EnableTransparency    REG_DWORD    0x1",
+                                         "gameMode":  "HKEY_CURRENT_USER\\Software\\Microsoft\\GameBar\r\n    AutoGameModeEnabled    REG_DWORD    0x0",
+                                         "gameCapture":  "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\GameDVR\r\n    AppCaptureEnabled    REG_DWORD    0x1",
+                                         "windowsTips":  "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\r\n    SubscribedContent-338389Enabled    REG_DWORD    0x1",
+                                         "backgroundApps":  "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\BackgroundAccessApplications\r\n    GlobalUserDisabled    REG_DWORD    0x0",
+                                         "startup":  "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\StartupApproved\\Run\r\n    StarOptimizerABTest    REG_BINARY    0300000068A1ED2CB380DD01"
+                                     },
+                        "startup":  {
+                                        "approvedBytes":  "03 00 00 00 68 a1 ed 2c b3 80 dd 01",
+                                        "disabled":  true
+                                    },
+                        "spi":  {
+                                    "before":  true,
+                                    "requested":  false,
+                                    "after":  false,
+                                    "changed":  true
+                                },
+                        "power":  {
+                                      "before":  "381b4222-f694-41f0-9685-ff5bb260df2e",
+                                      "after":  "381b4222-f694-41f0-9685-ff5bb260df2e"
+                                  },
+                        "files":  {
+                                      "tempOld":  {
+                                                      "path":  "%USERPROFILE%\\AppData\\Local\\Temp\\StarOptimizerABTest\\old-file.tmp",
+                                                      "existsOutside":  false
+                                                  },
+                                      "tempNew":  {
+                                                      "path":  "%USERPROFILE%\\AppData\\Local\\Temp\\StarOptimizerABTest\\new-file.tmp",
+                                                      "existsOutside":  true
+                                                  },
+                                      "crash":  {
+                                                    "path":  "%USERPROFILE%\\AppData\\Local\\StarOptimizerABTest\\CrashDumps\\abtest.dmp",
+                                                    "existsOutside":  false
+                                                },
+                                      "cache":  {
+                                                    "path":  "%USERPROFILE%\\AppData\\Local\\StarOptimizerABTest\\BraveSoftware\\Brave-Browser\\User Data\\Default\\Cache\\Cache_Data\\abtest_0",
+                                                    "existsOutside":  false
+                                                },
+                                      "createdByApp":  {
+                                                           "path":  "%USERPROFILE%\\AppData\\Local\\StarOptimizerABTest\\created-by-app\\new.txt",
+                                                           "existsOutside":  true
+                                                       }
+                                  },
+                        "controlKey":  {
+                                           "existsOutside":  false,
+                                           "regQuery":  "ERROR: El sistema no ha podido encontrar la clave o el valor del Registro\r\nespecificados."
+                                       },
+                        "privateHive":  true,
+                        "localCacheFiles":  [
+
+                                            ]
+                    },
+        "restored":  {
+                         "animations":  true,
+                         "transparency":  true,
+                         "gameMode":  true,
+                         "gameCapture":  true,
+                         "windowsTips":  true,
+                         "backgroundApps":  true,
+                         "power":  true
+                     }
+    },
+    {
+        "label":  "D",
+        "launch":  "Activate",
+        "dir":  "%USERPROFILE%\\StarOptimizer\\dist\\store-test-d",
+        "packageVersion":  "2.1.0.0",
+        "packageFullName":  "Snow099.StarOptimizer_2.1.0.0_x64__nfewzxn8tes42",
+        "manifestSha256":  "21e58c1b1bf7a1257f6fe62100f976b00faa203a15fb97ba58525a7e023d7ed8",
+        "asarSha256":  "9153bc53fcac2f417d6874ec07bcc47a8fd33f21b68c1d12ceb9960b62f837be",
+        "hasCapability":  true,
+        "hasDesktop6":  false,
+        "hasExcludedKeys":  true,
+        "inside":  {
+                       "startedAt":  "2026-11-30T10:11:52.740Z",
+                       "pid":  5948,
+                       "steps":  {
+                                     "identity":  {
+                                                      "rc":  15700,
+                                                      "packageFullName":  ""
+                                                  },
+                                     "toggle:transparency":  {
+                                                                 "requested":  true
+                                                             },
+                                     "toggle:gameMode":  {
+                                                             "requested":  false
+                                                         },
+                                     "toggle:gameCapture":  {
+                                                                "requested":  true
+                                                            },
+                                     "toggle:windowsTips":  {
+                                                                "requested":  true
+                                                            },
+                                     "toggle:backgroundApps":  {
+                                                                   "requested":  true
+                                                               },
+                                     "toggles:insideView":  {
+                                                                "transparency":  true,
+                                                                "gameMode":  false,
+                                                                "gameCapture":  true,
+                                                                "windowsTips":  true,
+                                                                "backgroundApps":  true
+                                                            },
+                                     "startup":  {
+                                                     "name":  "StarOptimizerABTest",
+                                                     "command":  "\"C:\\Windows\\System32\\cmd.exe\" /c exit",
+                                                     "enabled":  false
+                                                 },
+                                     "controlKey":  true,
+                                     "spi":  {
+                                                 "requested":  false
+                                             },
+                                     "powercfg":  {
+                                                      "setactive":  "381b4222-f694-41f0-9685-ff5bb260df2e",
+                                                      "exitCode":  0
+                                                  },
+                                     "batteryReport":  {
+                                                           "ok":  true
+                                                       },
+                                     "cleanup":  {
+                                                     "preview":  [
+                                                                     {
+                                                                         "id":  "temp",
+                                                                         "files":  1,
+                                                                         "bytes":  4096
+                                                                     },
+                                                                     {
+                                                                         "id":  "crash",
+                                                                         "files":  1,
+                                                                         "bytes":  4096
+                                                                     },
+                                                                     {
+                                                                         "id":  "brave",
+                                                                         "files":  1,
+                                                                         "bytes":  4096
+                                                                     }
+                                                                 ],
+                                                     "result":  {
+                                                                    "freed":  12288,
+                                                                    "removed":  3,
+                                                                    "skipped":  0
+                                                                },
+                                                     "insideExists":  {
+                                                                          "%USERPROFILE%\\AppData\\Local\\Temp\\StarOptimizerABTest\\old-file.tmp":  false,
+                                                                          "%USERPROFILE%\\AppData\\Local\\Temp\\StarOptimizerABTest\\new-file.tmp":  true,
+                                                                          "%USERPROFILE%\\AppData\\Local\\StarOptimizerABTest\\CrashDumps\\abtest.dmp":  false,
+                                                                          "%USERPROFILE%\\AppData\\Local\\StarOptimizerABTest\\BraveSoftware\\Brave-Browser\\User Data\\Default\\Cache\\Cache_Data\\abtest_0":  false
+                                                                      }
+                                                 },
+                                     "createInAppData":  {
+                                                             "insideExists":  true
+                                                         }
+                                 },
+                       "errors":  {
+
+                                  },
+                       "src":  "%USERPROFILE%\\StarOptimizer\\src",
+                       "finishedAt":  "2026-11-30T10:12:15.513Z"
+                   },
+        "outside":  {
+                        "toggles":  {
+                                        "transparency":  {
+                                                             "before":  0,
+                                                             "expected":  1,
+                                                             "after":  1,
+                                                             "changed":  true
+                                                         },
+                                        "gameMode":  {
+                                                         "before":  null,
+                                                         "expected":  0,
+                                                         "after":  0,
+                                                         "changed":  true
+                                                     },
+                                        "gameCapture":  {
+                                                            "before":  0,
+                                                            "expected":  1,
+                                                            "after":  1,
+                                                            "changed":  true
+                                                        },
+                                        "windowsTips":  {
+                                                            "before":  0,
+                                                            "expected":  1,
+                                                            "after":  1,
+                                                            "changed":  true
+                                                        },
+                                        "backgroundApps":  {
+                                                               "before":  1,
+                                                               "expected":  0,
+                                                               "after":  0,
+                                                               "changed":  true
+                                                           }
+                                    },
+                        "regQuery":  {
+                                         "transparency":  "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize\r\n    EnableTransparency    REG_DWORD    0x1",
+                                         "gameMode":  "HKEY_CURRENT_USER\\Software\\Microsoft\\GameBar\r\n    AutoGameModeEnabled    REG_DWORD    0x0",
+                                         "gameCapture":  "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\GameDVR\r\n    AppCaptureEnabled    REG_DWORD    0x1",
+                                         "windowsTips":  "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\r\n    SubscribedContent-338389Enabled    REG_DWORD    0x1",
+                                         "backgroundApps":  "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\BackgroundAccessApplications\r\n    GlobalUserDisabled    REG_DWORD    0x0",
+                                         "startup":  "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\StartupApproved\\Run\r\n    StarOptimizerABTest    REG_BINARY    030000008E675A41B380DD01"
+                                     },
+                        "startup":  {
+                                        "approvedBytes":  "03 00 00 00 8e 67 5a 41 b3 80 dd 01",
+                                        "disabled":  true
+                                    },
+                        "spi":  {
+                                    "before":  true,
+                                    "requested":  false,
+                                    "after":  false,
+                                    "changed":  true
+                                },
+                        "power":  {
+                                      "before":  "381b4222-f694-41f0-9685-ff5bb260df2e",
+                                      "after":  "381b4222-f694-41f0-9685-ff5bb260df2e"
+                                  },
+                        "files":  {
+                                      "tempOld":  {
+                                                      "path":  "%USERPROFILE%\\AppData\\Local\\Temp\\StarOptimizerABTest\\old-file.tmp",
+                                                      "existsOutside":  false
+                                                  },
+                                      "tempNew":  {
+                                                      "path":  "%USERPROFILE%\\AppData\\Local\\Temp\\StarOptimizerABTest\\new-file.tmp",
+                                                      "existsOutside":  true
+                                                  },
+                                      "crash":  {
+                                                    "path":  "%USERPROFILE%\\AppData\\Local\\StarOptimizerABTest\\CrashDumps\\abtest.dmp",
+                                                    "existsOutside":  false
+                                                },
+                                      "cache":  {
+                                                    "path":  "%USERPROFILE%\\AppData\\Local\\StarOptimizerABTest\\BraveSoftware\\Brave-Browser\\User Data\\Default\\Cache\\Cache_Data\\abtest_0",
+                                                    "existsOutside":  false
+                                                },
+                                      "createdByApp":  {
+                                                           "path":  "%USERPROFILE%\\AppData\\Local\\StarOptimizerABTest\\created-by-app\\new.txt",
+                                                           "existsOutside":  true
+                                                       }
+                                  },
+                        "controlKey":  {
+                                           "existsOutside":  false,
+                                           "regQuery":  "ERROR: El sistema no ha podido encontrar la clave o el valor del Registro\r\nespecificados."
+                                       },
+                        "privateHive":  true,
+                        "localCacheFiles":  [
+
+                                            ]
+                    },
+        "restored":  {
+                         "animations":  true,
+                         "transparency":  true,
+                         "gameMode":  true,
+                         "gameCapture":  true,
+                         "windowsTips":  true,
+                         "backgroundApps":  true,
+                         "power":  true
+                     }
+    }
+]

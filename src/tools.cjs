@@ -61,7 +61,7 @@ async function setStartup(name, enabled, run = ps) {
   if (current.enabled === enabled) return current;
   const bytes = enabled ? '[byte[]](2,0,0,0,0,0,0,0,0,0,0,0)' : '[byte[]](@(3,0,0,0) + [BitConverter]::GetBytes([DateTime]::UtcNow.ToFileTimeUtc()))';
   // Test-Path + New-Item without -Force: -Force would recreate the key and wipe other apps' states.
-  await run(`$n = ${psString(name)}; if (-not (Test-Path -LiteralPath '${APPROVED}')) { New-Item -Path '${APPROVED}' | Out-Null }; Set-ItemProperty -LiteralPath '${APPROVED}' -Name $n -Value ${bytes} -Type Binary; $true | ConvertTo-Json`);
+  await run(`$n = ${psString(name)}; if (-not (Test-Path -LiteralPath '${APPROVED}')) { New-Item -Path '${APPROVED}' | Out-Null }; Set-ItemProperty -LiteralPath '${APPROVED}' -Name $n -Value (${bytes}) -Type Binary; $true | ConvertTo-Json`);
   const after = (await startupApps(run)).find(a => a.name === name);
   if (!after || after.enabled !== enabled) throw Error('Windows no confirmó el cambio de inicio.');
   return after;

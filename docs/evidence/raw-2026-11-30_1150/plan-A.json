@@ -1,0 +1,35 @@
+{
+    "output":  "%USERPROFILE%\\StarOptimizer\\docs\\evidence\\raw-2026-11-30_1150\\probe-A.json",
+    "asar":  "%USERPROFILE%\\StarOptimizer\\dist\\store-test-2.1.1\\app\\resources\\app.asar",
+    "src":  "",
+    "toggles":  {
+                    "transparency":  true,
+                    "gameMode":  false,
+                    "gameCapture":  true,
+                    "windowsTips":  true,
+                    "backgroundApps":  true
+                },
+    "startupName":  "StarOptimizerABTest",
+    "animations":  false,
+    "powerGuid":  "381b4222-f694-41f0-9685-ff5bb260df2e",
+    "cleanupLogDir":  "%USERPROFILE%\\StarOptimizer\\docs\\evidence\\raw-2026-11-30_1150\\cleanup-log-A",
+    "cleanupEnv":  {
+                       "TEMP":  "%USERPROFILE%\\AppData\\Local\\Temp\\StarOptimizerABTest",
+                       "SystemRoot":  "C:\\Windows",
+                       "LOCALAPPDATA":  "%USERPROFILE%\\AppData\\Local\\StarOptimizerABTest",
+                       "APPDATA":  "%USERPROFILE%\\AppData\\Local\\StarOptimizerABTest\\Roaming"
+                   },
+    "cleanupIds":  [
+                       "temp",
+                       "crash",
+                       "brave"
+                   ],
+    "fixtures":  [
+                     "%USERPROFILE%\\AppData\\Local\\Temp\\StarOptimizerABTest\\old-file.tmp",
+                     "%USERPROFILE%\\AppData\\Local\\Temp\\StarOptimizerABTest\\new-file.tmp",
+                     "%USERPROFILE%\\AppData\\Local\\StarOptimizerABTest\\CrashDumps\\abtest.dmp",
+                     "%USERPROFILE%\\AppData\\Local\\StarOptimizerABTest\\BraveSoftware\\Brave-Browser\\User Data\\Default\\Cache\\Cache_Data\\abtest_0"
+                 ],
+    "createdFile":  "%USERPROFILE%\\AppData\\Local\\StarOptimizerABTest\\created-by-app\\new.txt",
+    "controlKey":  "HKCU\\Software\\StarOptimizerABTest\\Control"
+}

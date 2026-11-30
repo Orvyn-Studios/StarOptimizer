@@ -41,6 +41,9 @@ test('startup changes only target listed apps and pass names safely encoded', as
   assert.ok(!write.includes('Remove-Item'), 'the raw name never reaches the script text');
   assert.ok(!write.includes('New-Item -Path') || write.includes('Test-Path'), 'never recreates the key with -Force');
   assert.ok(!/New-Item[^;]*-Force/.test(write));
+  // In argument mode, -Value [byte[]](...) is split into two arguments and Set-ItemProperty fails
+  // (2.1.0 bug): the byte array must be wrapped in parentheses.
+  assert.match(write, /-Value \(\[byte\[\]\]/);
   await assert.rejects(t.setStartup('', true, run)); await assert.rejects(t.setStartup(name, 'no', run));
 });
 
