@@ -48,21 +48,68 @@ async function batteryReport(runPower = power) {
 /* ---------- Startup apps (current user, same mechanism as Task Manager) ---------- */
 const RUN = 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Run';
 const APPROVED = 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\StartupApproved\\Run';
+const APPROVED_FOLDER = 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\StartupApproved\\StartupFolder';
+const APPROVED_KEYS = { run: APPROVED, folder: APPROVED_FOLDER };
 // StartupApproved: first byte even = enabled (02, 06), odd = disabled (03, 07). Missing = enabled.
 const startupEnabled = flag => flag == null || (Number(flag) & 1) === 0;
-async function startupApps(run = ps) {
-  const rows = await run(`$run = Get-Item -LiteralPath '${RUN}' -ErrorAction SilentlyContinue; if (-not $run) { return }; $ap = Get-Item -LiteralPath '${APPROVED}' -ErrorAction SilentlyContinue; @($run.Property | ForEach-Object { $flag = $null; if ($ap -and ($ap.Property -contains $_)) { $bytes = $ap.GetValue($_); if ($bytes -and $bytes.Length) { $flag = [int]$bytes[0] } }; [PSCustomObject]@{ Name = [string]$_; Command = [string]$run.GetValue($_); Flag = $flag } }) | ConvertTo-Json -Compress`);
-  return list(rows).filter(r => r && typeof r.Name === 'string' && r.Name).map(r => ({ name: r.Name, command: typeof r.Command === 'string' ? r.Command : '', enabled: startupEnabled(r.Flag) }));
+// Executable file name from a Run command line or a shortcut target ("C:\x\App.exe" --flag -> App.exe).
+function startupExe(command) {
+  const text = String(command || '').trim();
+  const quoted = text.match(/^"([^"]+)"/);
+  const target = quoted ? quoted[1] : (text.match(/^(.*?\.exe)\b/i)?.[1] ?? text.split(/\s+/)[0]);
+  return path.win32.basename(target || '');
 }
-async function setStartup(name, enabled, run = ps) {
-  if (typeof name !== 'string' || !name || name.length > 260 || typeof enabled !== 'boolean') throw Error('Entrada de inicio no válida.');
-  const current = (await startupApps(run)).find(a => a.name === name);
+// Conservative advice: only well-known apps are suggested. Security, audio, input devices,
+// drivers and file sync always stay; anything unknown is left for the user to decide.
+const STARTUP_KEEP = [
+  [/securityhealth|defender|avast|\bavg|norton|mcafee|kaspersky|bitdefender|\beset|malwarebytes|sophos|avira|panda/, 'Protege tu equipo. Mejor dejarla.'],
+  [/realtek|rtkaud|rthdvcpl|nahimic|dolby|waves|maxxaudio|sonic ?studio|voicemeeter|audio/, 'Controla el sonido. Mejor dejarla.'],
+  [/synaptics|\belan|\betd|touchpad|\blogi|lghub|razer|corsair|icue|steelseries|wacom|bluetooth|hotkey|armoury|\basus|lenovo|vantage|\bhp|\bdell|\bmsi\b|acer|nvidia|nvcontainer|\bamd|radeon|\bintel|igfx/, 'Hace funcionar teclado, ratón, pantalla u otro dispositivo. Mejor dejarla.'],
+  [/onedrive|dropbox|google ?drive|googledrivefs|icloud|\bmega|nextcloud|syncthing/, 'Sincroniza tus archivos. Mejor dejarla.'],
+  [/ctfmon|\bime\b|keyboard|bitwarden|1password|keepass|vgtray|vanguard|faceit|easyanticheat/, 'Lo necesita otra app o un juego. Mejor dejarla.']
+];
+const STARTUP_OFF = [
+  [/spotify/, 'Spotify'], [/discord/, 'Discord'], [/steam/, 'Steam'], [/epicgames|epic games/, 'Epic Games'],
+  [/battle\.?net/, 'Battle.net'], [/\borigin\b|eadesktop|ea app|eabackground/, 'EA app'], [/ubisoft|upc\.exe|uplay/, 'Ubisoft Connect'],
+  [/galaxyclient|gog galaxy/, 'GOG Galaxy'], [/riotclient|riot client/, 'Riot Client'], [/teams/, 'Teams'], [/skype/, 'Skype'],
+  [/zoom/, 'Zoom'], [/slack/, 'Slack'], [/whatsapp/, 'WhatsApp'], [/telegram/, 'Telegram'], [/messenger/, 'Messenger'],
+  [/utorrent|bittorrent|qbittorrent/, 'el cliente de torrents'], [/edgeautolaunch|msedge\.exe.*--no-startup-window/, 'Edge'],
+  [/chromeautolaunch|chrome\.exe.*--no-startup-window/, 'Chrome'], [/opera/, 'Opera'], [/brave\.exe.*--no-startup-window/, 'Brave'],
+  [/ccleaner/, 'CCleaner'], [/overwolf/, 'Overwolf'], [/medal/, 'Medal'], [/creative cloud|adobe desktop service|ccxprocess/, 'Adobe Creative Cloud'],
+  [/ituneshelper/, 'iTunes'], [/cortana/, 'Cortana'], [/wallpaper ?engine|wallpaper32|wallpaper64/, 'Wallpaper Engine'], [/obs64/, 'OBS']
+];
+function adviseStartup({ name = '', command = '' } = {}) {
+  // The entry name decides first: a command path can mention another app (Wallpaper Engine lives in steamapps).
+  for (const text of [String(name).toLowerCase(), `${name} ${command}`.toLowerCase()]) {
+    for (const [re, reason] of STARTUP_KEEP) if (re.test(text)) return { advice: 'keep', reason };
+    for (const [re, app] of STARTUP_OFF) if (re.test(text)) return { advice: 'off', reason: `Puedes abrir ${app} cuando lo necesites; no hace falta que arranque con Windows.` };
+  }
+  return { advice: 'ask', reason: 'No la reconozco: decide tú si la usas nada más encender.' };
+}
+async function startupApps(run = ps) {
+  const rows = await run(`$out = @(); function F($k, $n) { if ($k -and ($k.Property -contains $n)) { $b = $k.GetValue($n); if ($b -and $b.Length) { return [int]$b[0] } }; return $null }; $run = Get-Item -LiteralPath '${RUN}' -ErrorAction SilentlyContinue; $ap = Get-Item -LiteralPath '${APPROVED}' -ErrorAction SilentlyContinue; if ($run) { foreach ($n in $run.Property) { $out += [PSCustomObject]@{ Name = [string]$n; Command = [string]$run.GetValue($n); Flag = (F $ap $n); Source = 'run' } } }; $dir = [Environment]::GetFolderPath('Startup'); $af = Get-Item -LiteralPath '${APPROVED_FOLDER}' -ErrorAction SilentlyContinue; if ($dir -and (Test-Path -LiteralPath $dir)) { $sh = New-Object -ComObject WScript.Shell; Get-ChildItem -LiteralPath $dir -File | Where-Object { $_.Name -ne 'desktop.ini' } | ForEach-Object { $t = $_.FullName; if ($_.Extension -eq '.lnk') { try { $t = $sh.CreateShortcut($_.FullName).TargetPath } catch {} }; $out += [PSCustomObject]@{ Name = $_.Name; Command = [string]$t; Flag = (F $af $_.Name); Source = 'folder' } } }; @($out) | ConvertTo-Json -Compress`);
+  return list(rows).filter(r => r && typeof r.Name === 'string' && r.Name).map(r => {
+    const command = typeof r.Command === 'string' ? r.Command : '';
+    return { name: r.Name, command, source: r.Source === 'folder' ? 'folder' : 'run', exe: startupExe(command), enabled: startupEnabled(r.Flag), ...adviseStartup({ name: r.Name, command }) };
+  });
+}
+// Memory currently held by each startup app's processes, by executable name. Read-only.
+async function startupMemory(apps, run = ps) {
+  const names = [...new Set(list(apps).map(a => String(a?.exe || '').replace(/\.exe$/i, '')).filter(n => /^[\w .+-]{1,64}$/.test(n)))];
+  if (!names.length) return {};
+  const rows = await run(`$n = ${psString(JSON.stringify(names))} | ConvertFrom-Json; @(Get-Process -Name $n -ErrorAction SilentlyContinue | Group-Object ProcessName | ForEach-Object { [PSCustomObject]@{ Name = $_.Name; Bytes = [int64](($_.Group | Measure-Object WorkingSet64 -Sum).Sum) } }) | ConvertTo-Json -Compress`).catch(() => []);
+  return Object.fromEntries(list(rows).filter(r => typeof r?.Name === 'string' && Number.isFinite(r.Bytes)).map(r => [r.Name.toLowerCase(), r.Bytes]));
+}
+async function setStartup(name, enabled, run = ps, source = 'run') {
+  if (typeof name !== 'string' || !name || name.length > 260 || typeof enabled !== 'boolean' || !Object.hasOwn(APPROVED_KEYS, source)) throw Error('Entrada de inicio no válida.');
+  const key = APPROVED_KEYS[source];
+  const current = (await startupApps(run)).find(a => a.name === name && a.source === source);
   if (!current) throw Error('Esa aplicación ya no está en el inicio de Windows.');
   if (current.enabled === enabled) return current;
   const bytes = enabled ? '[byte[]](2,0,0,0,0,0,0,0,0,0,0,0)' : '[byte[]](@(3,0,0,0) + [BitConverter]::GetBytes([DateTime]::UtcNow.ToFileTimeUtc()))';
   // Test-Path + New-Item without -Force: -Force would recreate the key and wipe other apps' states.
-  await run(`$n = ${psString(name)}; if (-not (Test-Path -LiteralPath '${APPROVED}')) { New-Item -Path '${APPROVED}' | Out-Null }; Set-ItemProperty -LiteralPath '${APPROVED}' -Name $n -Value (${bytes}) -Type Binary; $true | ConvertTo-Json`);
-  const after = (await startupApps(run)).find(a => a.name === name);
+  await run(`$n = ${psString(name)}; if (-not (Test-Path -LiteralPath '${key}')) { New-Item -Path '${key}' | Out-Null }; Set-ItemProperty -LiteralPath '${key}' -Name $n -Value (${bytes}) -Type Binary; $true | ConvertTo-Json`);
+  const after = (await startupApps(run)).find(a => a.name === name && a.source === source);
   if (!after || after.enabled !== enabled) throw Error('Windows no confirmó el cambio de inicio.');
   return after;
 }
@@ -109,7 +156,13 @@ function cleanupTargets(env = process.env) {
     browser('chrome', 'Caché de Chrome', local && path.join(local, 'Google', 'Chrome', 'User Data'), 'chrome'),
     browser('edge', 'Caché de Edge', local && path.join(local, 'Microsoft', 'Edge', 'User Data'), 'msedge'),
     browser('brave', 'Caché de Brave', local && path.join(local, 'BraveSoftware', 'Brave-Browser', 'User Data'), 'brave'),
+    browser('vivaldi', 'Caché de Vivaldi', local && path.join(local, 'Vivaldi', 'User Data'), 'vivaldi'),
+    { id: 'opera', label: 'Caché de Opera', detail: 'Archivos de caché que Opera vuelve a descargar. No borra contraseñas, historial ni marcadores.', process: 'opera', roots: local ? ['Opera Stable', 'Opera GX Stable'].flatMap(p => [['Cache', 'Cache_Data'], ['Code Cache'], ['GPUCache']].map(sub => ({ base: path.join(local, 'Opera Software', p), sub }))) : [] },
+    { id: 'firefox', label: 'Caché de Firefox', detail: 'Archivos de caché que Firefox vuelve a descargar. No borra contraseñas, historial ni marcadores.', process: 'firefox', roots: local ? [{ base: path.join(local, 'Mozilla', 'Firefox', 'Profiles'), profiles: /./, sub: ['cache2'] }] : [] },
+    { id: 'spotify', label: 'Caché de Spotify', detail: 'Canciones e imágenes guardadas temporalmente. Spotify las vuelve a descargar al escucharlas.', process: 'spotify', roots: local ? [{ base: path.join(local, 'Spotify'), sub: ['Data'] }, { base: path.join(local, 'Spotify'), sub: ['Browser', 'Cache'] }] : [] },
+    { id: 'steam', label: 'Caché web de Steam', detail: 'Páginas de la tienda y la comunidad guardadas por Steam. No toca tus juegos ni tus partidas.', process: 'steam', roots: local ? [{ base: path.join(local, 'Steam', 'htmlcache') }] : [] },
     { id: 'discord', label: 'Caché de Discord', detail: 'Imágenes y datos que Discord vuelve a descargar. No afecta a tus mensajes.', process: 'discord', roots: roaming ? [{ base: path.join(roaming, 'discord'), sub: ['Cache', 'Cache_Data'] }, { base: path.join(roaming, 'discord'), sub: ['Code Cache'] }, { base: path.join(roaming, 'discord'), sub: ['GPUCache'] }] : [] },
+    { id: 'wer', label: 'Informes de fallos de Windows', detail: 'Informes que Windows guarda tras un fallo para enviarlos a Microsoft. Borrarlos no afecta a nada.', roots: local ? [{ base: path.join(local, 'Microsoft', 'Windows', 'WER', 'ReportArchive') }, { base: path.join(local, 'Microsoft', 'Windows', 'WER', 'ReportQueue') }] : [] },
     { id: 'thumbs', label: 'Miniaturas de Windows', detail: 'Vistas previas de imágenes del Explorador. Windows las regenera al abrir carpetas.', roots: local ? [{ base: path.join(local, 'Microsoft', 'Windows', 'Explorer'), match: /^thumbcache_.*\.db$/i, shallow: true }] : [] }
   ];
 }
@@ -119,7 +172,7 @@ async function expandRoots(target) {
     if (!root.base) continue;
     let bases = [root.base];
     if (root.profiles) {
-      try { bases = (await fs.readdir(root.base, { withFileTypes: true })).filter(d => d.isDirectory() && !d.isSymbolicLink() && /^(Default|Profile \d+|Guest Profile)$/.test(d.name)).map(d => path.join(root.base, d.name)); }
+      try { bases = (await fs.readdir(root.base, { withFileTypes: true })).filter(d => d.isDirectory() && !d.isSymbolicLink() && (root.profiles instanceof RegExp ? root.profiles : /^(Default|Profile \d+|Guest Profile)$/).test(d.name)).map(d => path.join(root.base, d.name)); }
       catch { bases = []; }
     }
     for (const b of bases) dirs.push({ dir: root.sub ? path.join(b, ...root.sub) : b, match: root.match, shallow: root.shallow });
@@ -225,4 +278,4 @@ function createCleanup(directory, { run = ps, env = process.env, now = Date.now 
   return { preview, clean, log, busy };
 }
 
-module.exports = { classifyDevice, deviceHint, parseBatteryReport, batteryReport, startupEnabled, startupApps, setStartup, readToggles, setToggle, extendAdapter, cleanupTargets, walk, createCleanup };
+module.exports = { classifyDevice, deviceHint, parseBatteryReport, batteryReport, startupEnabled, startupExe, adviseStartup, startupApps, startupMemory, setStartup, readToggles, setToggle, extendAdapter, cleanupTargets, walk, createCleanup };

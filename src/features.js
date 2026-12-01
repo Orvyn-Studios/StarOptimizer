@@ -104,7 +104,7 @@
         if (operating) return;
         toggle.disabled = true;
         try {
-          const updated = await call('setStartup', app.name, !app.enabled);
+          const updated = await call('setStartup', app.name, !app.enabled, app.source);
           app.enabled = updated.enabled;
           toast(app.enabled ? `${friendly} volverá a abrirse al encender.` : `${friendly} ya no se abrirá al encender. Puedes reactivarla aquí cuando quieras.`);
           renderStartup();

@@ -96,3 +96,28 @@ test('inverted toggle writes the opposite registry value', async () => {
   const read = await t.readToggles(async s => { assert.match(s, /GlobalUserDisabled'; if \(\$null -eq \$v\) \{ \$r\['backgroundApps'\] = \$null \} else \{ \$r\['backgroundApps'\] = \(\[int\]\$v -eq 0\)/); return { backgroundApps: false }; });
   assert.equal(read.backgroundApps, false);
 });
+
+test('startup advice: known apps off, security/audio/devices kept, unknown asked', () => {
+  const p = (...s) => s.join(String.fromCharCode(92));
+  assert.equal(t.adviseStartup({ name: 'Spotify', command: '"' + p('C:', 'Spotify', 'Spotify.exe') + '" /minimized' }).advice, 'off');
+  assert.equal(t.adviseStartup({ name: 'Discord', command: p('C:', 'Update.exe') + ' --processStart Discord.exe' }).advice, 'off');
+  assert.equal(t.adviseStartup({ name: 'SecurityHealth', command: p('C:', 'SecurityHealthSystray.exe') }).advice, 'keep');
+  assert.equal(t.adviseStartup({ name: 'RtkAudUService', command: p('C:', 'RtkAudUService64.exe') }).advice, 'keep');
+  assert.equal(t.adviseStartup({ name: 'OneDrive', command: p('C:', 'OneDrive.exe') }).advice, 'keep');
+  assert.equal(t.adviseStartup({ name: 'MiHerramienta', command: p('C:', 'tool.exe') }).advice, 'ask');
+  assert.equal(t.startupExe('"' + p('C:', 'A B', 'App.exe') + '" --x'), 'App.exe');
+  assert.equal(t.startupExe(p('C:', 'A', 'App.exe') + ' --x'), 'App.exe');
+});
+
+test('startup folder entries use their own approval key', async () => {
+  const scripts = []; let flag = 2;
+  const run = async s => { scripts.push(s); if (s.includes('Set-ItemProperty')) { flag = 3; return true; } return [{ Name: 'Tool.lnk', Command: 'tool.exe', Flag: flag, Source: 'folder' }]; };
+  await assert.rejects(t.setStartup('Tool.lnk', false, run, 'run'), /ya no está/);
+  assert.equal((await t.setStartup('Tool.lnk', false, run, 'folder')).enabled, false);
+  assert.match(scripts.find(s => s.includes('Set-ItemProperty')), /StartupFolder/);
+});
+
+test('startup advice trusts the entry name over a path that mentions another app', () => {
+  const r = t.adviseStartup({ name: 'Wallpaper Engine', command: 'D:/SteamLibrary/steamapps/common/wallpaper_engine/wallpaper32.exe' });
+  assert.equal(r.advice, 'off'); assert.match(r.reason, /Wallpaper Engine/);
+});

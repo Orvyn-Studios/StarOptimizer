@@ -55,7 +55,8 @@ else {
     handle('device', () => tools.deviceHint());
     handle('battery', () => tools.batteryReport());
     handle('startupApps', () => tools.startupApps());
-    handle('setStartup', (name, enabled) => mutate(() => tools.setStartup(name, enabled)));
+    handle('setStartup', (name, enabled, source = 'run') => mutate(() => tools.setStartup(name, enabled, undefined, source)));
+    handle('startupMemory', async () => tools.startupMemory(await tools.startupApps()));
     handle('cleanupPreview', () => cleanup.preview());
     handle('cleanupBusy', () => cleanup.busy());
     handle('cleanupRun', (token, ids) => mutate(() => cleanup.clean(token, ids)));
